@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fadli — Video Editor & Content Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio Fadli — Video Editor & Content Creator berbasis Bandung. Video editing, photo editing, dan produksi konten berbantuan AI.">
+<meta name="theme-color" content="#14151A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%2314151A%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-family=%27Arial%27 font-size=%2754%27 font-weight=%27700%27 fill=%27%23FF4B33%27 text-anchor=%27middle%27%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+<div class="grain"></div>
+
+<nav id="siteNav">
+  <div class="wordmark">Fadli</div>
+  <div class="nav-links">
+    <a href="#karya">Karya</a>
+    <a href="#proses">Proses</a>
+    <a href="#tools">Tools</a>
+    <a href="#tentang">Tentang</a>
+  </div>
+  <div class="nav-right">
+    <span id="resetLink" onclick="resetData()">reset data</span>
+    <button id="modeToggle" onclick="handleModeToggle()"><span class="dot"></span><span id="modeLabel">Display</span></button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="eyebrow load hero-d1" id="heroEyebrowWrap"><b id="heroNameSpan">Fadli</b> · <span id="heroRoleSpan">Video Editor & Content Creator</span> · Bandung</div>
+  <input class="inline-input" id="heroNameInput" placeholder="Nama" style="display:none; max-width:300px; margin-bottom:8px;">
+  <input class="inline-input" id="heroRoleInput" placeholder="Role, mis. Video Editor & Content Creator" style="display:none; max-width:420px; margin-bottom:16px;">
+
+  <h1 id="heroHeadline" class="load hero-d2"></h1>
+  <textarea class="inline-textarea hero-headline-input" id="heroHeadlineInput" placeholder="Headline besar (bisa multi-baris)"></textarea>
+
+  <p id="heroTagline" class="load hero-d3"></p>
+  <textarea class="inline-input hero-tag-input" id="heroTaglineInput" placeholder="Kalimat pendukung"></textarea>
+
+  <div class="hero-actions load hero-d4">
+    <a href="#karya" class="btn btn-primary">Lihat Karya</a>
+    <a href="#kontak" class="btn btn-ghost">Hubungi Saya</a>
+  </div>
+
+  <div class="scroll-cue load hero-d5" aria-hidden="true"><span class="mono">SCROLL</span><span class="chev">⌄</span></div>
+</section>
+
+<section id="karya" class="on-dark">
+  <div class="karya-head">
+    <div>
+      <div class="eyebrow">SHOWREEL</div>
+      <h2>Karya Terpilih</h2>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span class="karya-count mono" id="karyaCount">0 project</span>
+      <button class="btn btn-primary btn-sm" id="addProjectBtn" style="display:none" onclick="openProjectForm()">+ Tambah</button>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div id="binGrid"></div>
+</section>
+
+<section id="proses">
+  <div class="eyebrow">WORKFLOW</div>
+  <h2 style="font-size:clamp(1.7rem,4.2vw,2.5rem)">Proses Produksi Berbasis AI</h2>
+  <div class="proses-list">
+    <div class="proses-item reveal">
+      <div class="proses-num">01</div>
+      <div>
+        <h3>Script & Voiceover</h3>
+        <p>Nulis script pendek yang sesuai produk atau topik, lalu generate voiceover natural buat narasi.</p>
+        <span class="proses-tool">ElevenLabs</span>
+      </div>
+    </div>
+    <div class="proses-item reveal">
+      <div class="proses-num">02</div>
+      <div>
+        <h3>Visual Generation</h3>
+        <p>Bikin footage atau scene tambahan pakai AI image-to-video, disesuaikan sama gaya dan mood konten.</p>
+        <span class="proses-tool">Kling AI</span>
+        <span class="proses-tool">Runway ML</span>
+      </div>
+    </div>
+    <div class="proses-item reveal">
+      <div class="proses-num">03</div>
+      <div>
+        <h3>Edit & Assembly</h3>
+        <p>Gabungin voiceover, visual AI, dan footage asli — potong ritme, tambah teks, transisi, dan efek suara.</p>
+        <span class="proses-tool">CapCut</span>
+      </div>
+    </div>
+    <div class="proses-item reveal">
+      <div class="proses-num">04</div>
+      <div>
+        <h3>Review & Export</h3>
+        <p>Cek ritme dan pacing terakhir kali, sesuaikan rasio buat platform tujuan, lalu export final.</p>
+        <span class="proses-tool">Final Cut</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="eyebrow">TOOLBOX</div>
+  <h2 style="font-size:clamp(1.7rem,4.2vw,2.5rem)">Tools & Software</h2>
+  <div id="toolsGrid" class="reveal"></div>
+  <div class="tool-add-row">
+    <input type="text" id="newToolInput" placeholder="Nama tool baru" onkeydown="if(event.key==='Enter')addTool()">
+    <button class="btn btn-ghost btn-sm" onclick="addTool()">Tambah</button>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="eyebrow">PROFIL</div>
+  <h2 style="font-size:clamp(1.7rem,4.2vw,2.5rem)">Tentang Gue</h2>
+  <div class="wrap reveal">
+    <div class="avatar" id="avatarBox"></div>
+    <div>
+      <p class="static-text" id="aboutText"></p>
+      <textarea class="inline-textarea" id="aboutTextInput" style="display:none; font-family:'Manrope',sans-serif; font-size:1rem;" placeholder="Cerita singkat tentang lo"></textarea>
+      <div class="photo-input-row">
+        <label class="mono" style="font-size:11px; color:var(--ink-soft); display:block; margin-bottom:6px;">FOTO PROFIL (URL)</label>
+        <input type="text" class="inline-input" id="photoInput" placeholder="https://... (kosongin buat pakai inisial)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="kontak-card reveal">
+    <div class="eyebrow" style="color:var(--paper-soft)">CONNECT</div>
+    <h2>Yuk kolaborasi buat project berikutnya.</h2>
+    <p class="sub">Terbuka buat kerja sama, freelance, atau posisi full-time di bidang editing dan konten.</p>
+    <div class="kontak-actions" id="kontakActions"></div>
+    <div class="contact-fields">
+      <input type="text" class="inline-input" id="waInput" placeholder="Nomor WhatsApp, mis. 08xxxxxxxxxx" style="display:none">
+      <input type="text" class="inline-input" id="emailInput" placeholder="Alamat email" style="display:none">
+      <input type="text" class="inline-input" id="socialInput" placeholder="@username Shopee Video / TikTok" style="display:none">
+      <input type="text" class="inline-input" id="cvInput" placeholder="Link CV (Google Drive, dsb — opsional)" style="display:none">
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yearNow"></span> Fadli — Dirakit di Bandung</footer>
+
+<!-- PIN MODAL -->
+<div class="modal-overlay" id="pinModal">
+  <div class="modal-box" style="max-width:340px; text-align:center;">
+    <button class="modal-close" onclick="closeModal('pinModal')">×</button>
+    <div class="eyebrow" style="justify-content:center;">AKSES EDIT</div>
+    <p style="color:var(--ink-soft); font-size:13px; margin-bottom:18px;">Masukin PIN buat masuk mode edit.</p>
+    <input type="password" inputmode="numeric" maxlength="6" class="pin-input" id="pinInput" placeholder="••••••">
+    <div class="modal-actions" style="justify-content:center;">
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="submitPin()">Masuk</button>
+    </div>
+    <p id="pinError" style="color:var(--coral); font-size:12px; margin-top:12px; display:none;">PIN salah, coba lagi.</p>
+  </div>
+</div>
+
+<!-- PROJECT FORM MODAL -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeModal('projectModal')">×</button>
+    <div class="eyebrow" id="formTitle">TAMBAH KARYA</div>
+    <div class="form-row">
+      <label>Judul</label>
+      <input type="text" id="f_title" placeholder="mis. Video Produk — Tas Sekolah">
+    </div>
+    <div class="form-grid-2">
+      <div class="form-row">
+        <label>Kategori</label>
+        <select id="f_category">
+          <option>Video Editing</option>
+          <option>Photo Editing</option>
+          <option>AI Prompting</option>
+          <option>Drone</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Tipe Media</label>
+        <select id="f_mediatype" onchange="toggleMediaFields()">
+          <option value="video">Video (YouTube/link lain)</option>
+          <option value="image">Foto</option>
+          <option value="beforeafter">Before / After</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row" id="field_video">
+      <label>Link Video</label>
+      <input type="text" id="f_video" placeholder="https://youtube.com/watch?v=... atau link TikTok/Shopee Video">
+      <div class="hint" style="font-size:11px;color:var(--ink-soft);margin-top:5px;">Link YouTube bakal auto-preview pas grid di-hover. Platform lain tetap bisa disimpan, tapi dibuka lewat tombol link di halaman detail.</div>
+    </div>
+    <div class="form-row" id="field_image" style="display:none">
+      <label>Link Gambar</label>
+      <input type="text" id="f_image" placeholder="https://...">
+    </div>
+    <div class="form-grid-2" id="field_ba" style="display:none">
+      <div class="form-row">
+        <label>Gambar Before</label>
+        <input type="text" id="f_before" placeholder="https://...">
+      </div>
+      <div class="form-row">
+        <label>Gambar After</label>
+        <input type="text" id="f_after" placeholder="https://...">
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Thumbnail grid (opsional)</label>
+      <input type="text" id="f_thumb" placeholder="https://... (kosongin buat pakai gambar utama / auto thumbnail YouTube)">
+    </div>
+    <div class="form-row">
+      <label>Deskripsi</label>
+      <textarea id="f_desc" placeholder="Ceritain proses atau hasil karya ini"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Tools yang dipakai (pisah pakai koma)</label>
+      <input type="text" id="f_tools" placeholder="CapCut, Kling AI, ElevenLabs">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveProject()">Simpan</button>
+      <button class="btn btn-ghost" onclick="closeModal('projectModal')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeModal('detailModal')">×</button>
+    <div class="detail-nav">
+      <button class="detail-nav-btn" id="d_prev" onclick="navigateDetail(-1)">‹ Sebelumnya</button>
+      <span class="detail-pos" id="d_pos"></span>
+      <button class="detail-nav-btn" id="d_next" onclick="navigateDetail(1)">Selanjutnya ›</button>
+    </div>
+    <div class="eyebrow" id="d_category">KATEGORI</div>
+    <h2 id="d_title" style="margin-bottom:18px; font-size:1.5rem;">Judul</h2>
+    <div id="d_mediaWrap"></div>
+    <div class="detail-tags" id="d_tags"></div>
+    <p id="d_desc" style="color:var(--ink-soft)"></p>
+  </div>
+</div>
+
+<button id="backToTop" onclick="scrollToTop()" aria-label="Kembali ke atas">↑</button>
+<div class="toast" id="toast"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
